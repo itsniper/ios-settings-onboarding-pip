@@ -2,6 +2,8 @@
 
 A runnable iOS demo of a Wispr Flow–style floating keyboard-setup card that stays on top of Settings.
 
+![Floating setup card over iOS Settings](screenshot.jpg)
+
 On iOS 16+ Picture in Picture is composited out of process, so injecting UIKit into `PGHostedWindow` never appears in the floating window. This app uses Apple’s **video-call PiP content controller** and also paints the step card into **sample buffers** so the remote compositor has real pixels.
 
 1. Tap **Open Settings with floating guide**.
@@ -31,4 +33,5 @@ The app still launches and is fully interactive. Because PiP is unavailable, **O
 
 - `SettingsOverlay/` — SwiftUI app, guide card, PiP controller
 - `SettingsOverlayKeyboard/` — keyboard extension (`RequestsOpenAccess = YES`)
+- `screenshot.jpg` — the floating card over Settings on device
 - `ExampleScreenshot.jpeg` — the original overlay reference
