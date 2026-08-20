@@ -1,6 +1,8 @@
 # ios-settings-onboarding-pip
 
-A runnable iOS demo of a Wispr Flow–style floating keyboard-setup card that stays on top of Settings.
+A runnable iOS demo of a floating keyboard-setup card that stays on top of Settings.
+
+Inspired by the [Wispr](https://wisprflow.ai) iOS app’s onboarding overlay that remains visible while you enable the keyboard in Settings. This is an independent demo, not affiliated with Wispr.
 
 ![Floating setup card over iOS Settings](screenshot.jpg)
 
@@ -34,4 +36,3 @@ The app still launches and is fully interactive. Because PiP is unavailable, **O
 - `SettingsOverlay/` — SwiftUI app, guide card, PiP controller
 - `SettingsOverlayKeyboard/` — keyboard extension (`RequestsOpenAccess = YES`)
 - `screenshot.jpg` — the floating card over Settings on device
-- `ExampleScreenshot.jpeg` — the original overlay reference
