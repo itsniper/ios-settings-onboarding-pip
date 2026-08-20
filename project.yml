@@ -1,0 +1,56 @@
+name: SettingsOverlay
+options:
+  bundleIdPrefix: com.five3apps
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  defaultConfig: Debug
+settings:
+  base:
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "1.0"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: AU92CYH9BP
+targets:
+  SettingsOverlay:
+    type: application
+    platform: iOS
+    sources:
+      - path: SettingsOverlay
+        excludes:
+          - "**/.DS_Store"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.five3apps.SettingsOverlay
+        PRODUCT_NAME: SettingsOverlay
+        INFOPLIST_FILE: SettingsOverlay/Info.plist
+        GENERATE_INFOPLIST_FILE: false
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: false
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: false
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks"
+    dependencies:
+      - target: SettingsOverlayKeyboard
+        embed: true
+        codeSign: true
+    scheme:
+      testTargets: []
+  SettingsOverlayKeyboard:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: SettingsOverlayKeyboard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.five3apps.SettingsOverlay.keyboard
+        PRODUCT_NAME: SettingsOverlayKeyboard
+        INFOPLIST_FILE: SettingsOverlayKeyboard/Info.plist
+        GENERATE_INFOPLIST_FILE: false
+        SKIP_INSTALL: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
+        CODE_SIGN_ENTITLEMENTS: SettingsOverlayKeyboard/Keyboard.entitlements
